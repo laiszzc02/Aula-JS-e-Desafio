@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Vocação 💙</title>
+</head>
+<body>
+    <h1>Teste Vocação💙</h1>
+    <input type="text" id="nome" placeholder="Digite o seu nome">
+    <input type="date" id="dt_nascimento" placeholder="Data de nascimento">
+    <input type="text" id="escola" placeholder="Digite o nome da sua escola">
+    <input type="text" id="serie" placeholder="Digite sua série escolar">
+    <input type="text" id="curso" placeholder="Digite o curso que você deseja fazer">
+    <button onclick="resultado()">Resultado</button>
+    <div id="resultado"></div>
+
+    <script>
+
+
+        function resultado() {
+            var nome = document.getElementById("nome").value;
+            var dtNascimento = document.getElementById("dt_nascimento").value;
+            var escola = document.getElementById("escola").value;
+            var serie = document.getElementById("serie").value;
+            var curso = document.getElementById("curso").value;
+
+            if (!dtNascimento) {
+                document.getElementById("resultado").innerText = "Por favor, informe a sua data de nascimento.";
+                return;
+            }
+
+            var idade = calcularIdade(dtNascimento);
+
+            document.getElementById("resultado").innerHTML =
+                "Olá " + (nome || "") + ", você tem " + idade + " anos." +
+                "Olá " + (nome || "") + ", você é menor de 14 anos,por favor espere completar idade para fazer o curso."
+                "<br>Escola: " + (escola || "não informada") +
+                "<br>Série: " + (serie || "não informada") +
+                "<br>Curso desejado: " + (curso || "não informado");
+        }
+
+        function calcularIdade(dataNascimento) {
+            var hoje = new Date();
+            var nascimento = new Date(dataNascimento);
+            var idade = hoje.getFullYear() - nascimento.getFullYear();
+            var mes = hoje.getMonth() - nascimento.getMonth();
+
+            if (mes < 0 || (mes === 0 && hoje.getDate() < nascimento.getDate())) {
+                idade--;
+            }
+
+            return idade;
+        }
+    </script>
+
+
+</body>
+</html>

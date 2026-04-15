@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💲Análise de Crédito</title>
+</head>
+<body>
+    <h1>Sistema de Análise de Crédito📊</h1>
+    <p>Qual o valor do seu salário atual (R$)?</p>
+    <input type="number"id="salario"placeholder="Digite o Salário">
+    <p>Qual o valor da parcela que deseja pagar?</p>
+    <input type="number"id="parcela"placeholder="Digite a Parcela">
+    <button onclick="analisar()">Analisar Crédito</button>
+    <div id="resultado"></div>
+
+    <script>
+        function analisar(){
+            let salario =document.getElementById("salario").value;
+            let parcela = document.getElementById("parcela").value;
+            let res = document.getElementById("resultado");
+
+
+            //Regra de Negócio: a parcela não pode ser maior que 30% do salário//
+            let limite = salario  *0.3;
+            //Limpa o Resultado anterior e define um estilo básico//
+            res.innerHTML ="";
+            res.style.marginTop="20px";
+            res.style.fontFamily="bold";
+
+            // Estrutura condicional IF/ELSE//
+
+
+             if(parcela <=limite){
+                res.innerHTML ="Crédito Aprovado 😊!<br>";
+                res.innerHTMl += "O valor está dentro do limite R$ "+limite;
+                res.style.color = "green";
+                
+             }else{
+                res.innerHTMl="❌ Crédito Negado!";
+                res.innerHTML+="A parcela de R$" + parcela + " exede seu limite de R$ limite";
+                res.style.color="red";
+             }
+        }
+    </script>
+</body>
+</html>
